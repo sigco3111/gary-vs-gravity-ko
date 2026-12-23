@@ -1,43 +1,97 @@
-# Gary vs. Gravity
+# 개리 대 중력
 
-Gary is an intern. He is also a bullfrog. He was told to climb a mountain and bring back AGI, and he can only use his tongue.
+넥타이를 맨 황소개구리 인턴 개리에게 산꼭대기의 AGI를 가져오라는 지시가 떨어졌습니다. 장비는 혀 하나뿐입니다. 바위를 핥고, 몸을 당기고, 적당한 순간에 놓아 116 m 정상에 도전하세요. 체크포인트는 없습니다.
 
-**[▶ Play it in your browser](https://uestc-nad.github.io/gary-vs-gravity/)**
+**[브라우저에서 한글판 플레이](https://sigco3111.github.io/gary-vs-gravity-ko/)** · [원본 프로젝트](https://github.com/UESTC-NAD/gary-vs-gravity) · [영문 README](README.en.md)
 
-![Gary falling into the canyon](screenshot.jpg)
-![Gary holding on to a pigeon](pigeon.jpg)
+## 실제 플레이 화면
 
-The mountain is 116 m tall. There are no checkpoints.
+한글판을 데스크톱 브라우저에서 직접 실행한 화면입니다.
 
-## Controls
+| 시작 화면 | 등반 화면 | 결과 카드 |
+| --- | --- | --- |
+| ![협곡을 배경으로 한 개리 대 중력 시작 화면](gary-ko-start.jpg) | ![개리의 등반과 한국어 조작 안내가 보이는 화면](gary-ko-play.jpg) | ![한글 플레이 기록이 적힌 결과 카드](gary-ko-result.jpg) |
 
-Hold on a rock to lick it. Drag to haul Gary up. Let go to fly.
+## 조작법
 
-- The tongue cramps if you hold on too long, and slips off ice much sooner.
-- If you miss while standing, Gary hops.
-- Do not lick the pigeons.
+| 조작 | 마우스 / 터치 |
+| --- | --- |
+| 혀 붙이기 | 가까운 바위를 클릭하거나 터치한 상태로 유지 |
+| 몸 당기기 | 클릭하거나 터치한 채로 이동 |
+| 튀어 오르기 | 버튼을 놓거나 손을 떼어 혀 풀기 |
+| 점프 | 지면에 서서 바위가 없는 쪽을 누르면 짧게 점프 |
+| 효과음 켜기·끄기 | 우측 상단의 소리 버튼 |
+| 결과 보기 | 정상에 도달하거나 `그만하기` 선택 |
 
-Works with a mouse. Touch uses the same control but has not been tested on a real phone.
+조준 고리가 노란색으로 변하면 혀가 닿는 표면입니다. 오래 붙어 있으면 혀에 쥐가 나고 얼음에서는 훨씬 빨리 미끄러집니다. 비둘기에 혀가 붙으면 위나 아래로 끌려갈 수 있습니다.
 
-## Play offline
+## 구현된 시스템 상세
 
-Download `index.html` and open it.
+### 등반과 추락
 
-## Develop
+- 혀는 입에서 포인터 방향으로 최대 **4.1 m** 뻗습니다. 바위에 닿으면 몸을 포인터 쪽으로 끌되 혀 길이를 넘지 못합니다. 늘어난 혀가 팽팽해질 때 바깥쪽 속도 성분을 제거합니다.
+- 혀를 붙잡을 수 있는 시간은 일반 표면 **2.2초**, 얼음 **0.55초**입니다. 누를 위치뿐 아니라 언제 몸을 당기고 혀를 풀지도 중요합니다.
+- 충돌 시 개구리 중심을 표면 바깥으로 밀고 충돌 방향과 접선 방향 속도를 나눠 처리합니다. 평평한 바닥, 경사진 표면, 공중에서 움직임이 달라집니다. 큰 충돌에는 먼지, 화면 흔들림, 자세 변화가 더해집니다.
+- 높은 곳에서 떨어진 뒤 착지하면 낙차를 기록하고 상황에 맞는 자막을 띄웁니다. 일반 추락과 큰 추락의 농담 목록은 별개입니다. 비둘기에 붙으면 개리가 잠시 비둘기를 따라갑니다.
 
+### 높이에 따라 달라지는 협곡
+
+| 고도 기준 | 구역 |
+| --- | --- |
+| 0 m | 전자 폐기물 계곡 |
+| 22 m | 서버 협곡 |
+| 47 m | 벤치마크 절벽 |
+| 76 m | 요청 제한 빙하 |
+| 102 m | 기대감 정상 |
+| 116 m | AGI |
+
+서버 랙, 모니터, 벤치마크 막대와 표지판이 협곡에 배치됩니다. 번역된 벤치마크 문구와 막대의 색 구분을 분리해, 표시 문구를 바꿔도 색이 바뀌지 않습니다.
+
+### 결과와 공유
+
+- 화면 왼쪽에 현재 높이와 최고 기록을 표시합니다. 최고 기록은 종료 시 브라우저의 `localStorage`에 저장합니다. 서버 순위표나 로그인은 없습니다.
+- 결과 화면은 도달 높이, 게임 내 직급, 핥기 횟수, 소요 시간, 추락 횟수, 최대 낙차, 핥은 비둘기 수를 카드에 담습니다. 높이에 따라 무급 인턴부터 최고경영개구리까지 7단계의 직급이 배정됩니다.
+- 결과 카드를 PNG로 저장할 수 있습니다. `X에 공유`는 한국어 기록과 한글판 링크를 채운 작성 화면을 열며 게임 자체가 대신 게시하지 않습니다.
+
+## 기술 상세
+
+| 영역 | 구현 |
+| --- | --- |
+| 렌더링 | JavaScript ES 모듈 + three.js, WebGL. 원근 카메라가 개리를 따라가고 방향광, 그림자, 거리 안개로 깊이감을 표현합니다. |
+| 지형 | 좌우 암벽 경계를 다각형으로 정의하고, 지형과 소품까지 포함하는 거리장 격자를 미리 계산합니다. 물리에는 격자에서 보간한 거리와 차분으로 구한 표면 방향을 사용합니다. 능선 메시는 별도로 밀도장을 샘플링해 Surface Nets 방식으로 만듭니다. |
+| 물리 | 렌더링과 별개로 **1/120초** 고정 시간 단계로 갱신합니다. 접촉 보정, 속도 제한, 혀 장력, 얼음 지속 시간은 게임 로직에 있습니다. |
+| 캐릭터 | 개리와 비둘기 모델은 코드가 생성합니다. 개리의 피부, 넥타이, 발가락, 눈과 표정은 움직임에 맞춰 갱신됩니다. 외부 모델 파일은 사용하지 않습니다. |
+| 소리 | Web Audio의 오실레이터와 필터가 바람, 혀, 충돌, 비둘기 등 효과음을 합성합니다. 별도의 음원 파일은 없습니다. |
+| 한글 렌더링 | DOM UI 외에 협곡 표지판·사원증을 Canvas 텍스처, 결과 카드를 2D Canvas로 렌더링합니다. 게임에 쓰이는 글리프로 줄인 Noto Sans KR Bold를 산출물에 내장하고, 표지판을 그리기 전에 폰트를 불러옵니다. |
+| 배포 | esbuild가 JavaScript와 JPG 텍스처를 HTML 안에 묶습니다. 폰트와 라이선스 고지도 HTML에 넣습니다. 게임 실행에 API, CDN 또는 서버 코드는 필요하지 않습니다. |
+
+### 저장소 구조
+
+```text
+src/index.html         화면 템플릿, 한국어 메타데이터, CSS
+src/main.js            물리, 입력, HUD, 오디오, 결과 카드
+src/world.js           거리장, 암벽 메시, 표지판, 하늘
+src/gary.js            개리의 3D 모델과 애니메이션
+src/gary-korean.woff2  한글 글리프를 포함한 내장 폰트
+tex/                   Poly Haven 암벽 컬러 및 노멀 텍스처
+build.mjs              단일 HTML 빌드
+index.html             바로 실행 가능한 빌드 산출물
 ```
-npm install
-npm run build   # bundles src/ and tex/ into index.html
+
+### 로컬에서 실행하기
+
+이 저장소의 `index.html`을 내려받아 WebGL 지원 브라우저에서 열면 인터넷 없이 게임을 실행할 수 있습니다. 소스를 변경했다면 Node.js 환경에서 다음 명령으로 다시 빌드하세요.
+
+```bash
+npm ci
+npm run build
 ```
 
-| File | Role |
-|---|---|
-| `src/main.js` | Game loop, tongue physics, camera, sound, result card |
-| `src/world.js` | Mountain shape, rock material, signs, sky |
-| `src/gary.js` | Gary: body, face, limbs, tie |
+`src/index.html`은 빌드 템플릿입니다. 배포하거나 브라우저에서 직접 열 파일은 저장소 루트의 `index.html`입니다. 문구에 글리프를 추가할 때는 전체 원본 폰트에서 새 글리프를 포함해 WOFF2 서브셋을 다시 만들고 빌드하세요. 휴대전화 화면에서는 터치로 조작할 수 있지만 실제 기기별 그래픽 성능은 다를 수 있습니다.
 
-## Credits
+## 라이선스와 크레딧
 
-Built by Claude Opus 5.6 in [AIHubMix Cloud](https://aihubmix.com/cloud).
-
-Rock textures: [Rock Face 03](https://polyhaven.com/a/rock_face_03) and [Cliff Side](https://polyhaven.com/a/cliff_side) from Poly Haven (CC0). Uses [three.js](https://threejs.org) (MIT). Code is MIT licensed.
+- 원작 UESTC-NAD의 [MIT 라이선스](LICENSE)와 저작권 고지를 유지합니다. 원작 README의 제작 표기: Claude Opus 5.6 / [AIHubMix Cloud](https://aihubmix.com/cloud).
+- [three.js](https://threejs.org/): [MIT 라이선스 및 저작권 고지](THREE-LICENSE.txt).
+- 바위 텍스처 [Rock Face 03](https://polyhaven.com/a/rock_face_03), [Cliff Side](https://polyhaven.com/a/cliff_side): Poly Haven, [CC0](https://polyhaven.com/license).
+- [Noto Sans KR Bold](https://github.com/notofonts/noto-cjk)의 한글판용 글리프 서브셋: [SIL Open Font License 1.1](FONT-OFL.txt).
