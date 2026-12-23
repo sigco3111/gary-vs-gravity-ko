@@ -42,7 +42,7 @@ export function mesh(F, min, max, c) {
 const RW = [[10, -6], [9.5, .3], [7.2, 1], [6.6, 2.4], [4.2, 2.8], [3.8, 4.6], [5.6, 5.2], [6.2, 8.5], [4.6, 9.6], [2.4, 10], [2, 11.4], [4.4, 12], [5.4, 15.5], [6.4, 18], [3.4, 19.2], [3, 20.6], [5.6, 21.2], [6.4, 26], [5, 28.6], [2.2, 29.2], [1.8, 30.4], [4.6, 31], [5.4, 35.5], [4.4, 38.5], [5.6, 40], [5.8, 44], [2.6, 45.2], [2.4, 46.6], [5, 47.2], [6.2, 52], [4.2, 55], [3.6, 56.4], [6, 57], [6.6, 62], [5, 66], [1.8, 67], [1.6, 68.4], [4.8, 69], [5.8, 74], [4.8, 78], [3, 79], [3, 80.2], [5.6, 80.8], [6.4, 86], [5, 90], [2, 91], [1.9, 92.3], [5, 93], [6.2, 98], [4.6, 101], [2.2, 102], [2, 103.4], [6, 104], [9, 104.6], [14, 106], [60, 110], [60, -6]]
 const LW = [[-10, -6], [-9.5, .3], [-8.6, 3], [-6.6, 5], [-6.2, 6.6], [-3, 7.2], [-2.8, 8.2], [-5.4, 8.8], [-6.4, 12], [-5.4, 14.6], [-2.2, 15.4], [-2, 16.6], [-5, 17.2], [-6.2, 22], [-5, 24], [-1.8, 25], [-1.6, 26.2], [-5.2, 27], [-6, 32], [-4.6, 34], [-2, 34.8], [-2, 36], [-5.6, 36.6], [-6.4, 41], [-5.2, 42.4], [-3.6, 43], [-3.6, 48], [-5.4, 49.6], [-5, 51.5], [-1.6, 52.4], [-1.5, 53.6], [-5, 54.2], [-6.4, 59], [-5, 61.6], [-2.4, 62.4], [-2.2, 63.6], [-5.4, 64.2], [-6, 70], [-4.4, 73], [-1.4, 74], [-1.2, 75.2], [-4.8, 75.8], [-6.2, 81], [-5.2, 84], [-1.8, 85.2], [-1.6, 86.4], [-5.4, 87], [-6, 93], [-4.6, 96], [-1.6, 97], [-1.4, 98.2], [-5, 98.8], [-5.6, 103], [-3.6, 106], [-1, 107.4], [-.8, 108.6], [-3.6, 109.2], [-4, 112.5], [-2, 114], [0, 114.6], [.4, 116], [-4, 116.6], [-14, 118.4], [-60, 124], [-60, -6]]
 export const TOP = 116
-export const ZONES = [[0, 'E-WASTE VALLEY'], [22, 'SERVER CANYON'], [47, 'BENCHMARK BLUFF'], [76, 'RATE LIMIT GLACIER'], [102, 'PEAK HYPE'], [TOP, 'AGI']]
+export const ZONES = [[0, '전자 폐기물 계곡'], [22, '서버 협곡'], [47, '벤치마크 절벽'], [76, '요청 제한 빙하'], [102, '기대감 정상'], [TOP, 'AGI']]
 function poly(p, x, y) {
   let d = 1e9, s = 1
   for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
@@ -53,9 +53,9 @@ function poly(p, x, y) {
 }
 // man-made junk stuck in the rock: x, y, half width, half height, angle, kind, label
 export const PROPS = [
-  [-5.6, 1, .75, 1, .12, 'rack'], [4.9, .6, .7, .5, -.1, 'crt', 'WHY'], [-4.4, 9.3, .7, .5, .1, 'crt', 'HELP'], [3.4, 12.4, .8, .5, -.06, 'crt', '404'], [-3.6, 17.7, .5, .9, .2, 'rack'],
+  [-5.6, 1, .75, 1, .12, 'rack'], [4.9, .6, .7, .5, -.1, 'crt', '왜?'], [-4.4, 9.3, .7, .5, .1, 'crt', '살려 줘'], [3.4, 12.4, .8, .5, -.06, 'crt', '404'], [-3.6, 17.7, .5, .9, .2, 'rack'],
   [4.4, 22.6, .6, 1.4, -.05, 'rack'], [-3.4, 27.9, .6, 1.3, .06, 'rack'], [-5.6, 30.6, 1.2, .5, .1, 'rack'], [3.4, 31.9, .6, 1.2, .1, 'rack'], [-4, 37.6, .6, 1.1, -.08, 'rack'], [5.3, 42, 1.3, .55, -.1, 'rack'],
-  [3.4, 48.4, .5, 1.5, 0, 'bar', 'THEIRS 52.0%'], [-3, 55.6, .5, 1.9, 0, 'bar', 'OURS 52.1%'], [5, 57.7, .5, 1.1, 0, 'bar', 'THEIRS 52.0%'], [-3.8, 65.4, .5, 1.6, 0, 'bar', 'OURS 52.1%'], [3.3, 69.8, .5, 1.3, 0, 'bar', 'THEIRS 52.0%'],
+  [3.4, 48.4, .5, 1.5, 0, 'bar', '상대 52.0%', false], [-3, 55.6, .5, 1.9, 0, 'bar', '우리 52.1%', true], [5, 57.7, .5, 1.1, 0, 'bar', '상대 52.0%', false], [-3.8, 65.4, .5, 1.6, 0, 'bar', '우리 52.1%', true], [3.3, 69.8, .5, 1.3, 0, 'bar', '상대 52.0%', false],
   [3.9, 81.4, .7, .5, .05, 'crt', '429'], [-3.4, 87.4, .7, .5, -.1, 'crt', '429'], [3.4, 93.6, .7, .5, .08, 'crt', '429']]
 const box = (b, x, y) => { const c = Math.cos(b[4]), s = Math.sin(b[4]), dx = x - b[0], dy = y - b[1], a = Math.abs(dx * c + dy * s) - b[2], e = Math.abs(dy * c - dx * s) - b[3]; return Math.hypot(Math.max(a, 0), Math.max(e, 0)) + Math.min(0, Math.max(a, e)) }
 const GX = -21, GY = -4, GC = .1, GW = 421, GH = 1291
@@ -125,24 +125,24 @@ export function label(w, h, draw) { const c = document.createElement('canvas'); 
 const grime = (x, w, h, n = 900) => { for (let i = 0; i < n; i++) { x.fillStyle = `rgba(${40 + Math.random() * 40},${28 + Math.random() * 20},15,${Math.random() * .16})`; const s = Math.random() * w * .06; x.fillRect(Math.random() * w, Math.random() * h, s * .4, s * 2) } }
 export function buildProps(scene) {
   const add = (g, m, x, y, z, r = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.rotation.z = r; o.castShadow = o.receiveShadow = true; scene.add(o); return o }
-  for (const [x, y, w, h, a, k, t] of PROPS) {
+  for (const [x, y, w, h, a, k, t, ours = false] of PROPS) {
     const W = 256, H = Math.round(256 * h / w), D = k == 'bar' ? 1.4 : 1.7
     const face = label(W, H, (c) => {
       if (k == 'rack') { c.fillStyle = '#17191b'; c.fillRect(0, 0, W, H); for (let v = 8; v < H - 20; v += 26) { c.fillStyle = '#2b2f32'; c.fillRect(12, v, W - 24, 22); c.fillStyle = '#0b0c0d'; for (let u = 22; u < W - 90; u += 9) c.fillRect(u, v + 5, 5, 12); for (let u = 0; u < 4; u++) { c.fillStyle = Math.random() < .5 ? '#35ff7a' : Math.random() < .3 ? '#ff4a2a' : '#1c3a26'; c.fillRect(W - 72 + u * 13, v + 8, 6, 6) } } }
-      else if (k == 'crt') { c.fillStyle = '#9d937d'; c.fillRect(0, 0, W, H); c.fillStyle = '#06130c'; c.beginPath(); c.roundRect(22, 16, W - 44, H - 48, 20); c.fill(); c.fillStyle = '#54ff9a'; c.font = 'bold 62px Menlo,monospace'; c.textAlign = 'center'; c.fillText(t, W / 2, H / 2 + 8) }
-      else { c.fillStyle = t[0] == 'O' ? '#b4532c' : '#77797a'; c.fillRect(0, 0, W, H); c.save(); c.translate(W / 2, H / 2); c.rotate(-Math.PI / 2); c.fillStyle = '#f4efe6'; c.font = 'bold 82px Impact,sans-serif'; c.textAlign = 'center'; c.fillText(t, 0, 30, H - 40); c.restore() }
+      else if (k == 'crt') { c.fillStyle = '#9d937d'; c.fillRect(0, 0, W, H); c.fillStyle = '#06130c'; c.beginPath(); c.roundRect(22, 16, W - 44, H - 48, 20); c.fill(); c.fillStyle = '#54ff9a'; c.font = 'bold 62px GaryKorean,system-ui,sans-serif'; c.textAlign = 'center'; c.fillText(t, W / 2, H / 2 + 8, W - 60) }
+      else { c.fillStyle = ours ? '#b4532c' : '#77797a'; c.fillRect(0, 0, W, H); c.save(); c.translate(W / 2, H / 2); c.rotate(-Math.PI / 2); c.fillStyle = '#f4efe6'; c.font = 'bold 82px GaryKorean,system-ui,sans-serif'; c.textAlign = 'center'; c.fillText(t, 0, 30, H - 40); c.restore() }
       grime(c, W, H)
     })
-    const side = new THREE.MeshStandardMaterial({ color: k == 'rack' ? 0x25282a : k == 'crt' ? 0x8b826e : t[0] == 'O' ? 0x9a4a2a : 0x6d6f70, roughness: .75, metalness: k == 'rack' ? .5 : 0 })
+    const side = new THREE.MeshStandardMaterial({ color: k == 'rack' ? 0x25282a : k == 'crt' ? 0x8b826e : ours ? 0x9a4a2a : 0x6d6f70, roughness: .75, metalness: k == 'rack' ? .5 : 0 })
     const fr = new THREE.MeshStandardMaterial({ map: face, roughness: .6, emissive: 0xffffff, emissiveMap: face, emissiveIntensity: k == 'bar' ? 0 : .45 })
     add(new THREE.BoxGeometry(w * 2, h * 2, D), [side, side, side, side, fr, side], x, y, .55 - D / 2 + .1, a)
   }
   const wood = new THREE.MeshStandardMaterial({ color: 0x4a3524, roughness: .9 })
   const sign = (t, sub, x, y, w = 2.3) => {
-    const T = label(768, 288, (c, W, H) => { c.fillStyle = '#6b4c31'; c.fillRect(0, 0, W, H); for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(30,18,8,${Math.random() * .25})`; c.fillRect(0, Math.random() * H, W, 1 + Math.random() * 3) } c.fillStyle = '#f3e7cf'; c.textAlign = 'center'; c.font = '88px Impact,sans-serif'; c.fillText(t, W / 2, 130, W - 50); c.font = '40px Georgia,serif'; c.fillText(sub, W / 2, 218, W - 60); grime(c, W, H, 300) })
+    const T = label(768, 288, (c, W, H) => { c.fillStyle = '#6b4c31'; c.fillRect(0, 0, W, H); for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(30,18,8,${Math.random() * .25})`; c.fillRect(0, Math.random() * H, W, 1 + Math.random() * 3) } c.fillStyle = '#f3e7cf'; c.textAlign = 'center'; c.font = 'bold 68px GaryKorean,system-ui,sans-serif'; c.fillText(t, W / 2, 130, W - 50); c.font = '40px GaryKorean,system-ui,sans-serif'; c.fillText(sub, W / 2, 218, W - 60); grime(c, W, H, 300) })
     add(new THREE.CylinderGeometry(.06, .07, 1.7, 8), wood, x, y + .75, -1.35); add(new THREE.BoxGeometry(w, w * .375, .08), [wood, wood, wood, wood, new THREE.MeshStandardMaterial({ map: T, roughness: .85 }), wood], x, y + 1.6, -1.28, (x * 7 % 1) * .06)
   }
-  sign('E-WASTE VALLEY', 'AGI: 116 m. Straight up.', 1.9, .1, 2.6); sign('SERVER CANYON', 'Do not lick the servers.', 4.6, 21.1); sign('BENCHMARK BLUFF', 'Y axis starts at 51.9%', 4.4, 47.1); sign('RATE LIMIT GLACIER', 'Slow down. Lick later.', -3.5, 75.6); sign('PEAK HYPE', 'Please remain calm.', 4.3, 103.8); sign('AGI', '(coming soon)', -1.6, 116.2, 2.4)
+  sign('전자 폐기물 계곡', 'AGI까지 116 m. 위로 쭉.', 1.9, .1, 2.6); sign('서버 협곡', '서버를 핥지 마세요.', 4.6, 21.1); sign('벤치마크 절벽', '세로축은 51.9%부터 시작', 4.4, 47.1); sign('요청 제한 빙하', '천천히. 핥기는 나중에.', -3.5, 75.6); sign('기대감 정상', '침착하게 행동하세요.', 4.3, 103.8); sign('AGI', '(곧 출시)', -1.6, 116.2, 2.4)
   // cables sagging across the gorge, behind the action
   const cm = new THREE.MeshStandardMaterial({ color: 0x101112, roughness: .5 })
   for (const [a, b, y, s] of [[-7, 7, 14, 2], [-7, 7, 25.5, 2.6], [-7, 7, 33, 1.6], [-7, 7, 40, 2.8], [-7, 7, 60, 2]]) for (let i = 0; i < 3; i++) { const z = -3.2 - i * .5, c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(a, y + i * .5, z), new THREE.Vector3((a + b) / 2 + i, y - s * 2 - i * .6, z), new THREE.Vector3(b, y + 1 - i * .4, z)); const o = new THREE.Mesh(new THREE.TubeGeometry(c, 40, .05 + i * .015, 6), cm); o.castShadow = true; scene.add(o) }

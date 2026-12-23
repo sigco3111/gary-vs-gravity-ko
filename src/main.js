@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { dist, grad, ice, buildMountain, buildProps, buildSky, ready, ZONES, TOP, SUN, HAZE, clamp, lerp } from './world.js'
 import { Gary } from './gary.js'
-const SHARE_URL = 'https://uestc-nad.github.io/gary-vs-gravity/'
+const SHARE_URL = 'https://sigco3111.github.io/gary-vs-gravity-ko/'
 const $ = i => document.getElementById(i), pick = a => a[Math.random() * a.length | 0]
 const REACH = 4.1, RAD = .5, GRAV = 20, HOLD = 2.2
 /* ---------- state ---------- */
@@ -21,7 +21,7 @@ const S = { lick: () => tone(220, 900, .11, 'triangle'), stick: () => { tone(380
 /* ---------- captions ---------- */
 let sayT = 0
 function say(t, d = 2.6) { $('say').textContent = t; $('say').style.opacity = 1; sayT = d }
-const FALL = ["You're absolutely right to let go.", 'Per my last email: hold on.', 'This is not failure. This is fine-tuning.', 'Great question! You are falling.', 'Your progress was outside the context window.', 'Regression detected.', "Let's circle back. To the bottom."], HUGE = ['All that compute. For this.', 'Investors have been notified.', 'Gary has been moved to a new role: ground.', 'That was the demo. This is production.']
+const FALL = ["놓으신 판단이 전적으로 옳습니다.", '지난 메일에도 썼지만, 놓지 마세요.', '실패가 아니라 미세 조정입니다.', '좋은 질문입니다! 지금 떨어지고 계시네요.', '진행 상황이 컨텍스트 창 밖으로 밀려났습니다.', '성능 퇴보가 감지됐습니다.', "이 얘기는 원점에서 다시 하시죠. 저 밑에서요."], HUGE = ['연산을 그렇게 많이 하고도 이 모양.', '투자자에게 통보했습니다.', '개리가 지상 근무로 발령 났습니다.', '아까는 데모였고, 지금은 실전입니다.']
 /* ---------- tongue ---------- */
 const mouthY = .2
 function press() {
@@ -43,7 +43,7 @@ function step(dt) {
     if (tg.s == 'out') {
       tg.len += 55 * dt; tg.x = p.x + tg.dx * tg.len; tg.y = p.y + mouthY + tg.dy * tg.len
       if (tg.len >= tg.max) {
-        if (tg.bird) { tg.s = 'bird'; tg.t = 0; tg.bird.held = 2.4; tg.bird.up = Math.random() < .35; stats.birds++; S.coo(); say(tg.bird.up ? 'The pigeon believes in you.' : 'You licked a pigeon. It has plans.') }
+        if (tg.bird) { tg.s = 'bird'; tg.t = 0; tg.bird.held = 2.4; tg.bird.up = Math.random() < .35; stats.birds++; S.coo(); say(tg.bird.up ? '비둘기가 당신을 믿습니다.' : '비둘기를 핥았습니다. 비둘기에게도 계획이 있습니다.') }
         else if (tg.hit) { tg.s = 'on'; tg.t = 0; tg.x = tg.hit.x; tg.y = tg.hit.y; tg.ice = ice(tg.x, tg.y) > .5; S.stick(); if (!held) drop() }
         else { if (p.ground) { p.vy = 5.2; p.vx = Math.sign(tg.dx) * 4; S.pop() } tg = null; p.cool = .25 }
       }
@@ -53,7 +53,7 @@ function step(dt) {
       const over = p.y - tg.y; if (over > .1 && ay > 0) ay *= clamp(1 - (over - .1) / 1.1, 0, 1)
       p.vx += ax * dt; p.vy += ay * dt
       const dx = p.x - tg.x, dy = p.y - tg.y, d = Math.hypot(dx, dy); if (d > REACH) { const nx = dx / d, ny = dy / d, v = p.vx * nx + p.vy * ny; if (v > 0) { p.vx -= v * nx; p.vy -= v * ny } p.x -= nx * (d - REACH); p.y -= ny * (d - REACH) }
-      const lim = tg.ice ? .55 : HOLD; if (tg.t > lim) { const i = tg.ice; tg = null; p.cool = .2; S.slip(); say(i ? '429: Too many licks.' : 'Tongue cramp.', 1.4) }
+      const lim = tg.ice ? .55 : HOLD; if (tg.t > lim) { const i = tg.ice; tg = null; p.cool = .2; S.slip(); say(i ? '429: 너무 많이 핥았습니다.' : '혀에 쥐가 났습니다.', 1.4) }
     } else { const b = tg.bird; tg.x = b.x; tg.y = b.y - .15; p.vx = (b.x - p.x) * 6; p.vy = (b.y - 1.7 - p.y) * 7; if (b.held <= 0 || !held) { drop(); b.held = 0 } }
   }
   const sp = Math.hypot(p.vx, p.vy), mx = tg ? 8.6 : 24; if (sp > mx) { p.vx *= mx / sp; p.vy *= mx / sp }
@@ -72,7 +72,7 @@ function step(dt) {
   if (p.ground) {
     if (drp > 5) { const m = drp; stats.falls++; stats.worst = Math.max(stats.worst, m); p.flat = clamp(.8 + m * .04, 1, 2.2); say(m > 35 ? pick(HUGE) : pick(FALL), 3.4); shake = clamp(m * .03, .3, 1) }
     p.peak = p.y; p.screamed = false; p.shot = 0; p.vr = 0; const h = p.y - RAD; if (h > stats.max) stats.max = h
-    if (h > TOP - .8 && p.x < .6 && mode == 'play') { mode = 'won'; p.laugh = 99; S.win(); S.laugh(); say('AGI achieved. It wants a day off.', 4); window.__manual || setTimeout(() => finish(true), 3600) }
+    if (h > TOP - .8 && p.x < .6 && mode == 'play') { mode = 'won'; p.laugh = 99; S.win(); S.laugh(); say('AGI 달성. AGI가 휴가를 원합니다.', 4); window.__manual || setTimeout(() => finish(true), 3600) }
     let z = 0; ZONES.forEach((q, i) => { if (h >= q[0] - .6) z = i }); if (z > zone) { zone = z; if (z < 5) say(ZONES[z][1]) }
   }
   if (p.flat > 0) { p.flat -= dt; if (p.flat <= 0) { p.laugh = 1.5; S.laugh() } } if (p.laugh > 0) p.laugh -= dt
@@ -107,29 +107,29 @@ function draw(dt) {
 }
 function snap() { const o = document.createElement('canvas'); o.width = o.height = 560; const c = $('c'), v = tmp.set(p.x, p.y, 0).project(C), r = Math.min(c.width / 2, c.height * .24), x = (v.x * .5 + .5) * c.width, y = (.5 - v.y * .5) * c.height; o.getContext('2d').drawImage(c, clamp(x - r, 0, c.width - 2 * r), clamp(y - r, 0, c.height - 2 * r), 2 * r, 2 * r, 0, 0, 560, 560); return o }
 /* ---------- result card ---------- */
-const RANK = [[0, 'UNPAID INTERN'], [10, 'JUNIOR LICKER'], [22, 'SERVER ROOM VISITOR'], [47, 'BENCHMARK LICKER'], [76, 'RATE LIMITED'], [102, 'VP OF HOLDING ON'], [TOP - 1, 'CHIEF EXECUTIVE FROG']]
+const RANK = [[0, '무급 인턴'], [10, '주니어 핥기 담당'], [22, '서버실 방문객'], [47, '벤치마크 핥기 담당'], [76, '요청 제한 대상'], [102, '버티기 담당 부사장'], [TOP - 1, '최고경영개구리']]
 let rank = ''
 function finish(won) {
   if (mode == 'end' || mode == 'load') return; if (!photo || won) { R.render(scene, C); photo = snap() } mode = 'end'; tg = null; if (stats.max > best) { best = stats.max; try { localStorage.garyBest = best } catch { } }
-  rank = RANK.filter(r => stats.max >= r[0]).pop()[1]; const o = document.createElement('canvas'); o.width = 1200; o.height = 675; const c = o.getContext('2d'), I = 'Impact,"Arial Black",sans-serif', N = 'Georgia,serif'
-  c.fillStyle = '#2c342b'; c.fillRect(0, 0, 1200, 675); c.save(); c.translate(300, 325); c.rotate(-.04); c.fillStyle = '#f5f2ea'; c.fillRect(-250, -265, 500, 570); c.drawImage(photo, -230, -245, 460, 460); c.fillStyle = '#222'; c.textAlign = 'center'; c.font = 'italic 27px ' + N; c.fillText(won ? 'employee of the month' : stats.worst > 7 ? 'Gary, moments before the meeting' : 'Gary, Monday', 0, 265); c.restore()
-  const t = (s, y, z, f, col = '#f5f2ea') => { c.font = z + 'px ' + f; c.fillStyle = col; c.fillText(s, 595, y, 560) }
-  t(won ? 'GARY REACHED AGI' : 'GARY LICKED HIS WAY TO', 112, 44, I); t(Math.round(stats.max) + ' m', 270, 168, I, '#ffc93c'); t(rank, 340, 48, I); const s = Math.round(stats.t)
-  t(`${stats.licks} ${stats.licks == 1 ? 'lick' : 'licks'} in ${s / 60 | 0}m ${s % 60}s`, 412, 30, N); t(`Fell ${stats.falls} ${stats.falls == 1 ? 'time' : 'times'}. Worst drop: ${Math.round(stats.worst)} m`, 456, 30, N); t(`Pigeons licked: ${stats.birds}`, 500, 30, N); t('GARY VS. GRAVITY', 588, 34, I); t('Made in AIHubMix Cloud', 626, 24, N)
+  rank = RANK.filter(r => stats.max >= r[0]).pop()[1]; const o = document.createElement('canvas'); o.width = 1200; o.height = 675; const c = o.getContext('2d'), I = 'GaryKorean,system-ui,sans-serif', N = 'GaryKorean, sans-serif'
+  c.fillStyle = '#2c342b'; c.fillRect(0, 0, 1200, 675); c.save(); c.translate(300, 325); c.rotate(-.04); c.fillStyle = '#f5f2ea'; c.fillRect(-250, -265, 500, 570); c.drawImage(photo, -230, -245, 460, 460); c.fillStyle = '#222'; c.textAlign = 'center'; c.font = '27px ' + N; c.fillText(won ? '이달의 직원' : stats.worst > 7 ? '회의 직전의 개리' : '월요일의 개리', 0, 265); c.restore()
+  const t = (s, y, z, f, col = '#f5f2ea') => { c.font = (f === I ? '700 ' : '') + z + 'px ' + f; c.fillStyle = col; c.fillText(s, 595, y, 560) }
+  t(won ? '개리, AGI에 도달!' : '개리가 올라간 높이', 112, 44, I); t(Math.round(stats.max) + ' m', 270, 168, I, '#ffc93c'); t(rank, 340, 48, I); const s = Math.round(stats.t)
+  t(`핥기 ${stats.licks}회 · ${s / 60 | 0}분 ${s % 60}초`, 412, 30, N); t(`추락 ${stats.falls}회 · 최대 낙차 ${Math.round(stats.worst)} m`, 456, 30, N); t(`핥은 비둘기: ${stats.birds}마리`, 500, 30, N); t('개리 대 중력', 588, 34, I); t('Made in AIHubMix Cloud', 626, 24, N)
   $('card').src = o.toDataURL('image/png'); $('end').hidden = false; $('hud').hidden = true; $('say').style.opacity = 0; sayT = 0
 }
-function begin() { audio(); reset(); mode = 'play'; $('start').hidden = $('end').hidden = true; $('hud').hidden = false; say('Hold on a rock to lick it. Drag to haul Gary up. Let go to fly.', 6) }
-$('play').onclick = $('again').onclick = begin; $('quit').onclick = () => finish(false); $('mute').onclick = () => { mute = !mute; $('mute').textContent = mute ? 'Sound off' : 'Sound on' }
+function begin() { audio(); reset(); mode = 'play'; $('start').hidden = $('end').hidden = true; $('hud').hidden = false; say('바위를 꾹 눌러 혀를 붙이고, 끌어서 올라가세요. 손을 떼면 날아갑니다.', 6) }
+$('play').onclick = $('again').onclick = begin; $('quit').onclick = () => finish(false); $('mute').onclick = () => { mute = !mute; $('mute').textContent = mute ? '소리 꺼짐' : '소리 켜짐' }
 $('save').onclick = () => { const a = document.createElement('a'); a.href = $('card').src; a.download = 'gary-vs-gravity.png'; a.click() }
-$('post').onclick = () => open('https://x.com/intent/post?text=' + encodeURIComponent(`Gary licked his way to ${Math.round(stats.max)} m and fell ${stats.falls} ${stats.falls == 1 ? 'time' : 'times'}.\nJob title: ${rank}` + (SHARE_URL ? '\n' + SHARE_URL : '')), '_blank', 'noopener')
+$('post').onclick = () => open('https://x.com/intent/post?text=' + encodeURIComponent(`개리가 혀로 ${Math.round(stats.max)} m까지 올라갔고, ${stats.falls}번 떨어졌습니다.\n직급: ${rank}` + (SHARE_URL ? '\n' + SHARE_URL : '')), '_blank', 'noopener')
 const cv = $('c'), mv = e => { mx = e.clientX / innerWidth * 2 - 1; my = 1 - e.clientY / innerHeight * 2; world() }
 cv.onpointerdown = e => { if (!e.isPrimary) return; try { cv.setPointerCapture(e.pointerId) } catch { } mv(e); held = true; press() }; cv.onpointermove = e => e.isPrimary && mv(e); cv.onpointerup = e => { if (e.isPrimary) { mv(e); release() } }; cv.onpointercancel = release; cv.oncontextmenu = e => e.preventDefault(); addEventListener('blur', () => release())
 let last = 0, acc = 0
 function advance(dt) { acc += dt; while (acc >= 1 / 120) { step(1 / 120); acc -= 1 / 120 } if (sayT > 0 && (sayT -= dt) <= 0) $('say').style.opacity = 0 }
-function hud() { $('h').textContent = Math.max(0, Math.round(p.y - RAD)) + ' m'; $('best').textContent = 'Best ' + Math.round(Math.max(best, stats.max)) + ' m' }
+function hud() { $('h').textContent = Math.max(0, Math.round(p.y - RAD)) + ' m'; $('best').textContent = '최고 ' + Math.round(Math.max(best, stats.max)) + ' m' }
 function frame(t) { const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (!window.__manual) { if (mode != 'end') { world(); if (mode == 'start') { stats.t = 0 } advance(dt); draw(dt); hud() } } requestAnimationFrame(frame) }
 setTimeout(async () => {
-  await ready(); buildMountain(scene); buildProps(scene); const pm = new THREE.PMREMGenerator(R), es = new THREE.Scene(); es.add(sky); scene.environment = pm.fromScene(es, 0, 1, 2000).texture; scene.environmentIntensity = .62; scene.add(sky)
+  await Promise.all([ready(), document.fonts.load('700 30px GaryKorean', '개리 대 중력').catch(() => {})]); buildMountain(scene); buildProps(scene); const pm = new THREE.PMREMGenerator(R), es = new THREE.Scene(); es.add(sky); scene.environment = pm.fromScene(es, 0, 1, 2000).texture; scene.environmentIntensity = .62; scene.add(sky)
   gary = new Gary(scene); birds = [0, 1, 2, 3, 4].map(() => ({ o: birdMesh() }))
   pts = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(360), 3)), new THREE.PointsMaterial({ color: 0x9a8f7e, size: .16, transparent: true, opacity: .7 })); pts.frustumCulled = false; ring = new THREE.Mesh(new THREE.RingGeometry(.13, .2, 28), new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, fog: false, toneMapped: false })); ring.renderOrder = 9; scene.add(pts, ring)
   reset(); mode = 'start'; $('load').hidden = true; $('start').hidden = false; requestAnimationFrame(frame)
